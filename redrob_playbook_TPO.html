@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redrob AI — Product Walkthrough (Campus Partners)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#DC4A3A; --ink:#1C1917; --body:#3D3830; --muted:#78716C;
+  --line:#E7E5E4; --surface:#FFFFFF; --surface2:#FAF9F8;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--sans);color:var(--body);background:var(--surface2);
+  font-size:11pt;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+h1,h2{font-family:var(--serif);color:var(--ink);font-weight:500;letter-spacing:-.01em;margin:0;}
+em{font-style:italic;}
+p{margin:0;}
+
+.sheet{position:relative;background:var(--surface);}
+.kicker{font-size:8pt;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:14mm;}
+
+/* ---------- Cover ---------- */
+.cover{display:flex;flex-direction:column;justify-content:space-between;}
+.wordmark{font-family:var(--serif);font-size:15pt;font-weight:600;color:var(--ink);letter-spacing:-.01em;}
+.wm-ai{color:var(--red);margin-left:.18em;font-weight:600;}
+.cover-center{padding:6mm 0;}
+.cover-h{font-size:52pt;line-height:1.02;letter-spacing:-.02em;color:var(--ink);}
+.cover-h em{font-style:italic;}
+.cover-sub{font-size:13pt;color:var(--muted);margin-top:8mm;max-width:120mm;}
+.cover-foot{font-size:9.5pt;letter-spacing:.04em;color:var(--muted);display:flex;align-items:center;gap:10px;}
+.rule{display:inline-block;width:22mm;height:2px;background:var(--red);}
+
+/* ---------- Intro ---------- */
+.intro-h{font-size:30pt;line-height:1.12;letter-spacing:-.02em;margin-bottom:12mm;}
+.intro-h em{color:var(--ink);}
+.intro-body{max-width:150mm;}
+.intro-body p{margin-bottom:6mm;font-size:11.5pt;color:var(--body);}
+.intro-toc{display:flex;flex-wrap:wrap;gap:6mm 10mm;margin-top:16mm;padding-top:8mm;border-top:1px solid var(--line);
+  font-size:9pt;letter-spacing:.05em;color:var(--muted);text-transform:uppercase;}
+
+/* ---------- Section opener ---------- */
+.opener{display:flex;gap:8mm;align-items:flex-start;margin-bottom:12mm;break-after:avoid;}
+.opener-num{font-family:var(--serif);font-size:34pt;line-height:.9;color:var(--red);font-weight:500;flex:0 0 auto;}
+.opener-text h2{font-size:26pt;line-height:1.05;letter-spacing:-.02em;}
+.hero{font-family:var(--serif);font-style:italic;font-size:15pt;color:var(--ink);margin-top:3mm;}
+.narrative{font-size:11pt;color:var(--body);margin-top:6mm;max-width:155mm;}
+
+/* ---------- Screens ---------- */
+.screens{display:flex;flex-direction:column;gap:11mm;}
+.shot{margin:0;break-inside:avoid;page-break-inside:avoid;}
+.frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;
+  box-shadow:0 1px 2px rgba(28,25,23,.04),0 10px 26px rgba(28,25,23,.06);}
+.bar{height:24px;background:var(--surface2);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:6px;padding:0 11px;}
+.bar span{width:8px;height:8px;border-radius:50%;background:#D9D5D1;display:inline-block;}
+.shotimg{position:relative;background:var(--surface2);}
+.shotimg img{display:block;width:100%;height:auto;}
+.ph{display:none;}
+.frame.failed .shotimg img{display:none;}
+.frame.failed .ph{display:flex;align-items:center;justify-content:center;min-height:46mm;
+  color:var(--muted);font-size:9.5pt;background:var(--surface2);text-align:center;padding:8mm;}
+/* tall portrait renders: constrain by height so the page isn't overrun */
+.shot.tall .shotimg img{max-height:212mm;width:auto;margin:0 auto;}
+.shot.tall .shotimg{display:flex;justify-content:center;}
+.shot.portrait .shotimg img{max-height:150mm;width:auto;margin:0 auto;}
+.shot.portrait .shotimg{display:flex;justify-content:center;}
+.shot.wide .shotimg{padding:7mm 9mm;}
+.shot.wide .shotimg img{border:1px solid var(--line);border-radius:8px;}
+
+figcaption{display:flex;align-items:baseline;gap:9px;margin-top:5mm;padding-left:1mm;}
+.step{flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:1.4px solid var(--red);
+  color:var(--red);font-size:9pt;font-weight:600;display:inline-flex;align-items:center;justify-content:center;
+  line-height:1;transform:translateY(1px);font-family:var(--sans);}
+.cap{font-size:10pt;color:var(--body);}
+
+/* ---------- Value callout ---------- */
+.value{break-inside:avoid;margin-top:12mm;padding:6mm 8mm;border-left:3px solid var(--red);
+  background:var(--surface2);font-family:var(--serif);font-style:italic;font-size:13.5pt;color:var(--ink);
+  line-height:1.35;}
+
+/* ---------- Closing ---------- */
+.closing{display:flex;flex-direction:column;justify-content:space-between;}
+.closing-inner{padding-top:8mm;}
+.closing-h{font-size:32pt;line-height:1.08;letter-spacing:-.02em;max-width:150mm;}
+.closing-body{font-size:12pt;color:var(--body);margin-top:8mm;max-width:150mm;}
+.cta-row{display:flex;align-items:center;gap:10mm;margin-top:14mm;}
+.cta{display:inline-block;background:var(--red);color:#fff;font-size:11pt;font-weight:600;
+  padding:4.5mm 9mm;border-radius:8px;letter-spacing:.01em;}
+.qr{width:24mm;height:24mm;border:1.5px dashed var(--line);border-radius:8px;display:inline-flex;
+  align-items:center;justify-content:center;color:var(--muted);font-size:9pt;letter-spacing:.1em;}
+.contact{margin-top:10mm;font-size:9.5pt;color:var(--muted);letter-spacing:.02em;}
+.closing-foot{font-size:9.5pt;letter-spacing:.04em;color:var(--muted);display:flex;align-items:center;gap:10px;}
+
+/* ---------- Screen view ---------- */
+@media screen{
+  body{padding:30px 0;}
+  .sheet{width:210mm;min-height:297mm;margin:0 auto 30px;padding:20mm 18mm;
+    box-shadow:0 8px 40px rgba(28,25,23,.12);border-radius:2px;}
+  .cover,.closing{min-height:297mm;}
+}
+
+/* ---------- Print / PDF ---------- */
+@media print{
+  @page{size:A4;margin:15mm 16mm;}
+  body{background:#fff;}
+  .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;border-radius:0;}
+  .intro,.flow,.closing{break-before:page;page-break-before:always;}
+  .cover{min-height:235mm;}
+  .closing{min-height:235mm;}
+  .frame{box-shadow:none;}
+  .shot{box-shadow:none;}
+}
+</style>
+</head>
+<body>
+
+    <section class="sheet cover">
+      <div class="cover-top"><span class="wordmark">Redrob<span class="wm-ai">AI</span></span></div>
+      <div class="cover-center">
+        <h1 class="cover-h">Built <em>around</em> you.</h1>
+        <p class="cover-sub">A guided walkthrough — for campus partners.</p>
+      </div>
+      <div class="cover-foot"><span class="rule"></span>Built in India. Built around you.</div>
+    </section>
+
+    <section class="sheet intro">
+      <div class="kicker">Redrob AI · Product walkthrough</div>
+      <h1 class="intro-h">One workspace.<br>Everything starts as a <em>conversation</em>.</h1>
+      <div class="intro-body">
+        <p>Most tools make you start from scratch every time. Redrob AI starts from you — your goal, your context — and does the work in plain conversation.</p>
+        <p>Chat, research, and search across people, companies, and 2 crore+ live jobs, then act on what you find, without leaving the thread. Inside: AI chat, deep research, people search, company search, job search, and an app store that connects the tools you already use.</p>
+        <p>This walkthrough follows the product the way you’d actually use it — from first sign-in to the full toolkit.</p>
+      </div>
+      <div class="intro-toc">
+        <span>01 · Getting in</span><span>02 · The home</span><span>03 · People Search</span>
+        <span>04 · Company Search</span><span>05 · Job Search</span><span>06 · Extend it</span>
+      </div>
+    </section>
+
+    <section class="sheet flow">
+      <div class="kicker">Redrob AI · Product walkthrough</div>
+      <header class="opener">
+        <div class="opener-num">01</div>
+        <div class="opener-text">
+          <h2>Getting in</h2>
+          <p class="hero">One step in.</p>
+          <p class="narrative">Getting started takes seconds. Continue with Google or Microsoft, or an email and a one-time code. No forms, no friction.</p>
+        </div>
+      </header>
+      <div class="screens">
+        <figure class="shot">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/4936d7dc-a9e6-4e89-8431-b7b16f73c856" alt="Sign in with Google, Microsoft, or email — whatever’s fastest." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="cap">Sign in with Google, Microsoft, or email — whatever’s fastest.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/d3135ecb-b3cd-471c-9a6f-20c1d6e13448" alt="A one-time code confirms it’s you. That’s the whole setup." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="cap">A one-time code confirms it’s you. That’s the whole setup.</span></figcaption>
+        </figure></div>
+      <p class="value">The product’s first promise is on this screen: built in India, built around you.</p>
+    </section>
+
+    <section class="sheet flow">
+      <div class="kicker">Redrob AI · Product walkthrough</div>
+      <header class="opener">
+        <div class="opener-num">02</div>
+        <div class="opener-text">
+          <h2>The home: Chat</h2>
+          <p class="hero">Start anywhere. Ask anything.</p>
+          <p class="narrative">This is home. One input — Ask Redrob anything — powered by Redrob 2B. From here you can search people, companies, and jobs, or open deeper tools: web search, deep research, and Image Studio. There’s never a blank page — pick a quick action or just type.</p>
+        </div>
+      </header>
+      <div class="screens">
+        <figure class="shot">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/a7458d26-bd7d-415a-8aa7-7fa56061f822" alt="One input, your whole toolkit. Quick actions for People, Company, and Job Search sit right below." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="cap">One input, your whole toolkit. Quick actions for People, Company, and Job Search sit right below.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/8d945675-9c45-4025-a518-b4afcba850e4" alt="Add files, run a web search or deep research, generate images, or open a Redrob App — all without leaving chat." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="cap">Add files, run a web search or deep research, generate images, or open a Redrob App — all without leaving chat.</span></figcaption>
+        </figure></div>
+      <p class="value">Powered by Redrob 2B, built for India. No blank-page problem — there’s always an obvious next move.</p>
+    </section>
+
+    <section class="sheet flow">
+      <div class="kicker">Redrob AI · Product walkthrough</div>
+      <header class="opener">
+        <div class="opener-num">03</div>
+        <div class="opener-text">
+          <h2>People Search</h2>
+          <p class="hero">Find the right people. Just describe them.</p>
+          <p class="narrative">Describe who you’re looking for in plain language. Redrob AI asks a couple of sharp follow-ups, then searches and returns real people — ranked by fit — with roles, work history, and verified contact details. No boolean strings to learn. Filters are there if you want them.</p>
+        </div>
+      </header>
+      <div class="screens">
+        <figure class="shot">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/f14bcd0c-2959-4022-aa35-b3749f449a7d" alt="It starts the way everything does — a conversation." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="step">1</span><span class="cap">It starts the way everything does — a conversation.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/b919675f-b708-4fca-bffc-7fffc5f0d35d" alt="Redrob asks what matters — seniority, location, skills — so the results are right the first time." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="step">2</span><span class="cap">Redrob asks what matters — seniority, location, skills — so the results are right the first time.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/8174f6e8-9adf-4c52-95e1-91105428ea8c" alt="It does the digging. Seconds, not an afternoon." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="step">3</span><span class="cap">It does the digging. Seconds, not an afternoon.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/1858c5af-3b5d-4f62-9616-424f78472d59" alt="Real people, ranked by fit, each with a match score." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="step">4</span><span class="cap">Real people, ranked by fit, each with a match score.</span></figcaption>
+        </figure>
+        <figure class="shot wide">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/1b7408d5-719e-4930-a6ba-fdad79c0139c" alt="Open anyone for the full picture — work history, plus personal and work email, ready to reach out." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="step">5</span><span class="cap">Open anyone for the full picture — work history, plus personal and work email, ready to reach out.</span></figcaption>
+        </figure></div>
+      <p class="value">Sourcing that used to take an afternoon now takes one sentence.</p>
+    </section>
+
+    <section class="sheet flow">
+      <div class="kicker">Redrob AI · Product walkthrough</div>
+      <header class="opener">
+        <div class="opener-num">04</div>
+        <div class="opener-text">
+          <h2>Company Search</h2>
+          <p class="hero">Know the company before you reach out.</p>
+          <p class="narrative">The same conversation, pointed at companies. Describe what you’re after — refine by industry, location, size, or funding stage if you like — and Redrob AI returns matching companies, each with a full profile: what they do, their financials, and the people who run them.</p>
+        </div>
+      </header>
+      <div class="screens">
+        <figure class="shot">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/5ab6922b-7e84-46f6-be48-b75ff11c7f32" alt="Describe the kind of company you’re after." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="step">1</span><span class="cap">Describe the kind of company you’re after.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/973ccc76-5822-41f7-8fbf-318946a751ee" alt="Refine by hand when you want precision." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="step">2</span><span class="cap">Refine by hand when you want precision.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/49e0230e-413b-4882-aacc-ee94ace7aeb5" alt="Redrob pulls the best matches." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="step">3</span><span class="cap">Redrob pulls the best matches.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/2c397306-dae8-430d-b917-0bbbaf3822e1" alt="Matches, ranked and ready." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="step">4</span><span class="cap">Matches, ranked and ready.</span></figcaption>
+        </figure>
+        <figure class="shot tall">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/fcdc11e5-64a0-4463-834c-1a8634a746de" alt="A complete profile in one view — about, financials, and key people." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="step">5</span><span class="cap">A complete profile in one view — about, financials, and key people.</span></figcaption>
+        </figure></div>
+      <p class="value">Walk into every conversation already knowing who they are.</p>
+    </section>
+
+    <section class="sheet flow">
+      <div class="kicker">Redrob AI · Product walkthrough</div>
+      <header class="opener">
+        <div class="opener-num">05</div>
+        <div class="opener-text">
+          <h2>Job Search</h2>
+          <p class="hero">2 crore+ live jobs. Matched to you.</p>
+          <p class="narrative">Tell Redrob AI what you want, and it actively searches more than 2 crore live jobs — refreshed daily, pulled from every source: LinkedIn, Naukri, and virtually any role posted anywhere on the internet, across the globe. Full-time, internships, freelance, side hustles. Filter precisely if you want, and get listings matched to your profile, each linked to the company behind it. For a job seeker, there is no more complete view of the market.</p>
+        </div>
+      </header>
+      <div class="screens">
+        <figure class="shot">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/007b362f-78ea-452a-9170-1d382449d0c9" alt="Say what you’re looking for — role, location, level." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="step">1</span><span class="cap">Say what you’re looking for — role, location, level.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/e2b6a2e4-116d-401d-bfce-db8c52e6e924" alt="A few questions sharpen the search." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="step">2</span><span class="cap">A few questions sharpen the search.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/de81d5cd-5ea2-497a-9267-0480caacd36e" alt="Or filter by hand. Your call." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="step">3</span><span class="cap">Or filter by hand. Your call.</span></figcaption>
+        </figure>
+        <figure class="shot portrait">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/5b3012bb-baf3-4530-93bb-b2b44fad4eec" alt="Redrob searches across the live market — 2 crore+ jobs, refreshed daily." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="step">4</span><span class="cap">Redrob searches across the live market — 2 crore+ jobs, refreshed daily.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/31e5128d-feea-4c35-b734-ee50e7654655" alt="Roles matched to you, ranked by fit." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="step">5</span><span class="cap">Roles matched to you, ranked by fit.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/9af076c4-34b7-438c-8e93-bc0ef04f5305" alt="Tap through to the company behind any role." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="step">6</span><span class="cap">Tap through to the company behind any role.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/42363a60-62ef-4a85-9d80-f77011a59714" alt="Nothing yet? Redrob says so plainly and helps you widen the search." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="step">7</span><span class="cap">Nothing yet? Redrob says so plainly and helps you widen the search.</span></figcaption>
+        </figure></div>
+      <p class="value">Every kind of opportunity, in one place. Nothing stays hidden.</p>
+    </section>
+
+    <section class="sheet flow">
+      <div class="kicker">Redrob AI · Product walkthrough</div>
+      <header class="opener">
+        <div class="opener-num">06</div>
+        <div class="opener-text">
+          <h2>Extend it: App Store</h2>
+          <p class="hero">Connect your world. Extend what Redrob can do.</p>
+          <p class="narrative">The Redrob AI App Store turns the assistant into a workspace. Connect Gmail, Drive, and Calendar, or add specialised apps — Resume Builder, Interview Coach, HR Scout, Market Pulse, and more — so Redrob AI works with your real tools and data.</p>
+        </div>
+      </header>
+      <div class="screens">
+        <figure class="shot">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/a12422b2-bbef-46c2-b0ee-42ed0950b4eb" alt="A growing library of apps and connectors, in one place." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="step">1</span><span class="cap">A growing library of apps and connectors, in one place.</span></figcaption>
+        </figure>
+        <figure class="shot wide">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/389849eb-abbe-4c40-9a53-6560b693e38e" alt="Each app adds a capability — search, build, prep, connect." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="step">2</span><span class="cap">Each app adds a capability — search, build, prep, connect.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/d92aecee-564d-43fe-9fe7-0ed5e2103361" alt="Connecting takes a click and a permission." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="step">3</span><span class="cap">Connecting takes a click and a permission.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div class="shotimg">
+              <img src="https://www.figma.com/api/mcp/asset/76560fc5-bee0-4f54-b3c3-dcb6b1143f21" alt="On your terms — connect and disconnect anytime." loading="lazy"
+                   onerror="this.closest('.frame').classList.add('failed')">
+              <div class="ph">Render link expired · ask Claude to refresh the screens</div>
+            </div>
+          </div>
+          <figcaption><span class="step">4</span><span class="cap">On your terms — connect and disconnect anytime.</span></figcaption>
+        </figure></div>
+      <p class="value">Redrob grows with you. The more you connect, the more it does.</p>
+    </section>
+
+    <section class="sheet closing">
+      <div class="kicker">Redrob AI · Product walkthrough</div>
+      <div class="closing-inner">
+        <h2 class="closing-h">Bring Redrob AI to your campus.</h2>
+        <p class="closing-body">One AI workspace for every student — to research, search across people and companies, and find opportunities across 2 crore+ live jobs, refreshed daily. Free for students, simple to roll out.</p>
+        <div class="cta-row">
+          <span class="cta">Let’s set up your campus.</span>
+          <span class="qr" aria-label="QR code placeholder">QR</span>
+        </div>
+        <p class="contact">redrob.ai &nbsp;·&nbsp; hello@redrob.ai &nbsp;·&nbsp; [ contact / QR ]</p>
+      </div>
+      <div class="closing-foot"><span class="rule"></span>Built in India. Built around you.</div>
+    </section>
+</body>
+</html>
